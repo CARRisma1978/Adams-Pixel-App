@@ -20,6 +20,7 @@ object Prefs {
     const val KEEP_ON = "feature_keep_on"
     const val WIRELESS = "feature_wireless"
     const val VOLUME = "feature_volume"
+    const val CARPI_CALLS = "feature_carpi_calls"
 
     const val WIRELESS_WIFI = "wireless_wifi_off"
     const val WIRELESS_SCREEN_OFF = "wireless_screen_off" // on unless turned off
@@ -50,6 +51,7 @@ object Features {
                 KeepScreenOn.refreshTile(ctx)
             }
             Prefs.VOLUME -> VolumeShortcut.update(ctx)
+            Prefs.CARPI_CALLS -> CarLinkService.sync(ctx)
         }
         ServiceController.sync(ctx)
     }

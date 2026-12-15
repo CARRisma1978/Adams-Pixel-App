@@ -1,8 +1,10 @@
 package com.adamcarr.pixelapp
 
+import android.Manifest
 import android.app.NotificationManager
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.nfc.NfcAdapter
 import android.os.PowerManager
@@ -69,8 +71,25 @@ object Permissions {
         Intent(Settings.ACTION_NFC_SETTINGS),
     )
 
+    /** Runtime permissions for CarPi calls: see and answer calls, and look up the caller's name. */
+    val PHONE_PERMISSIONS = arrayOf(
+        Manifest.permission.READ_PHONE_STATE,
+        Manifest.permission.READ_CALL_LOG,
+        Manifest.permission.READ_CONTACTS,
+        Manifest.permission.ANSWER_PHONE_CALLS,
+    )
+
+    fun phone(ctx: Context) = PermItem(
+        "Phone, call logs and contacts",
+        "Lets CarPi calls see incoming calls, show the caller's name on CarPi, and answer or end calls. " +
+            "In App info, open Permissions and allow Phone, Call logs and Contacts.",
+        PHONE_PERMISSIONS.all { ctx.checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED },
+        appInfo(ctx),
+    )
+
     fun all(ctx: Context): List<PermItem> =
-        listOf(notifications(ctx), dnd(ctx), writeSettings(ctx), usageAccess(ctx), battery(ctx), nfc(ctx))
+        listOf(notifications(ctx), dnd(ctx), writeSettings(ctx), usageAccess(ctx), battery(ctx), nfc(ctx)) +
+            if (Prefs.enabled(ctx, Prefs.CARPI_CALLS)) listOf(phone(ctx)) else emptyList()
 
     fun missingCount(ctx: Context): Int = all(ctx).count { !it.granted }
 }

@@ -34,6 +34,7 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.DeveloperBoard
 import androidx.compose.material.icons.filled.DirectionsCar
 import androidx.compose.material.icons.filled.DragHandle
+import androidx.compose.material.icons.filled.PhoneInTalk
 import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.material.icons.filled.StayCurrentPortrait
 import androidx.compose.material.icons.filled.Warning
@@ -100,6 +101,7 @@ enum class Screen(val title: String) {
     KEEP_ON("Keep screen on"),
     WIRELESS("Wireless charging"),
     VOLUME("Volume profiles"),
+    CARPI_CALLS("CarPi calls"),
     PI_LIST("Pi monitor"),
     PI_EDIT("Pi details"),
     PI_MONITOR("Pi monitor"),
@@ -135,6 +137,7 @@ fun AppRoot() {
             Screen.KEEP_ON -> KeepOnSettings(tick)
             Screen.WIRELESS -> WirelessSettings(tick)
             Screen.VOLUME -> VolumeSettings(tick)
+            Screen.CARPI_CALLS -> CarPiCallsSettings(tick)
             Screen.PI_LIST -> PiListScreen(
                 tick,
                 onOpen = { piId = it; screen = Screen.PI_MONITOR },
@@ -155,7 +158,7 @@ fun AppRoot() {
 /** Menu order, saved when you drag a row. New features get added at the end. */
 object MenuOrder {
     private const val KEY = "menu_order"
-    private val DEFAULT = listOf("camera", "car", "keep_on", "wireless", "volume", "pi")
+    private val DEFAULT = listOf("camera", "car", "keep_on", "wireless", "volume", "pi", "carpi_calls")
 
     fun load(ctx: Context): List<String> {
         val saved = Prefs.get(ctx).getString(KEY, null)?.split(",")?.filter { it in DEFAULT }.orEmpty()
@@ -177,6 +180,7 @@ private data class HomeState(
     val volume: Boolean,
     val volumeCurrent: VolumeProfile?,
     val piCount: Int,
+    val carpiCalls: Boolean,
     val missing: Int,
 ) {
     companion object {
@@ -191,6 +195,7 @@ private data class HomeState(
             volume = Prefs.enabled(ctx, Prefs.VOLUME),
             volumeCurrent = Volume.current(ctx),
             piCount = PiStore.all(ctx).size,
+            carpiCalls = Prefs.enabled(ctx, Prefs.CARPI_CALLS),
             missing = Permissions.missingCount(ctx),
         )
     }
@@ -365,6 +370,11 @@ private fun MenuRow(id: String, s: HomeState, dragging: Boolean, onOpen: (Screen
             },
             null, null, dragging,
         ) { onOpen(Screen.PI_LIST) }
+        "carpi_calls" -> FeatureRow(
+            Icons.Filled.PhoneInTalk, "CarPi calls",
+            if (s.carpiCalls) CarLinkService.status else "Hands-free calls with CarPi",
+            s.carpiCalls, { Features.set(ctx, Prefs.CARPI_CALLS, it) }, dragging,
+        ) { onOpen(Screen.CARPI_CALLS) }
     }
 }
 

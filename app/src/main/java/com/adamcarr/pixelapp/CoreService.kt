@@ -149,5 +149,6 @@ class BootReceiver : BroadcastReceiver() {
         Wireless.endQuickOff(context)
         ServiceController.sync(context)
         VolumeShortcut.update(context)
+        CarLinkService.sync(context)
     }
 }
