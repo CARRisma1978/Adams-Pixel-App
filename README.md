@@ -9,7 +9,7 @@ Replaces the Tasker profiles Camera, Car, Keep Screen On, Power and Volume.
 
 ## Install
 
-1. Download `AdamsPixel9ProApp-1.7.apk` from the [Releases](https://github.com/CARRisma1978/Adams-Pixel-App/releases) page on the phone and open it.
+1. Download `AdamsPixel9ProApp-1.8.apk` from the [Releases](https://github.com/CARRisma1978/Adams-Pixel-App/releases) page on the phone and open it.
 2. Allow "Install unknown apps" for whichever app you opened it from.
 3. If Play Protect warns that the app was built for an older version of Android, tap
    **More details > Install anyway**. That's expected: the app targets Android 9 on
@@ -31,7 +31,7 @@ Replaces the Tasker profiles Camera, Car, Keep Screen On, Power and Volume.
 | Keep screen on | Quick Settings tile | Sets screen timeout to 23:59:59. Back to normal when you tap the tile again or the screen turns off. |
 | Wireless charging | On a wireless charger | Do Not Disturb: Priority only. Optionally turns Wi-Fi off (back on afterwards). |
 | Volume profiles | Home-screen icon | Normal / Quiet / Silent. The icon and its name show the current profile. Levels default to your Tasker values. Normal and Quiet can also set a ringtone and notification sound. |
-| CarPi calls | A call comes in | Hands-free calls with my CarPi car stereo (Raspberry Pi 4) over Bluetooth: CarPi shows the caller with Accept / Decline, and answering from CarPi puts the call on speaker. Pair with the car from the app. The same as the standalone CarPi Link app in the [CarPi](https://github.com/CARRisma1978/CarPi) repo; use one or the other, not both. |
+| CarPi calls | A call comes in | Hands-free calls with my CarPi car stereo (Raspberry Pi 4) over Bluetooth: CarPi shows the caller with Accept / Decline, and answering from CarPi puts the call on speaker, and a switch puts calls you make on speaker too while linked to the car. Pair with the car from the app. The same as the standalone CarPi Link app in the [CarPi](https://github.com/CARRisma1978/CarPi) repo; use one or the other, not both. |
 | Pi monitor | Open it in the app | Live stats from one or more Raspberry Pis over SSH (password or SSH key; Raspberry Pi OS or LineageOS), plus Reboot and Shut down (EmulationStation is closed properly first on RetroPie). |
 
 Long-press any row on the main menu and drag it to reorder.
