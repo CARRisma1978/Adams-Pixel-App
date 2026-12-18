@@ -21,6 +21,7 @@ object Prefs {
     const val WIRELESS = "feature_wireless"
     const val VOLUME = "feature_volume"
     const val CARPI_CALLS = "feature_carpi_calls"
+    const val CARPI_SPEAKER_OUT = "carpi_speaker_outgoing" // on unless turned off
 
     const val WIRELESS_WIFI = "wireless_wifi_off"
     const val WIRELESS_SCREEN_OFF = "wireless_screen_off" // on unless turned off

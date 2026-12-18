@@ -28,6 +28,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -102,6 +103,12 @@ fun CarPiCallsSettings(tick: Int) {
             LabelValue("Link", if (on) CarLinkService.status else "Off")
         }
     }
+
+    var speakerOut by remember { mutableStateOf(CarCalls.speakerOutgoing(ctx)) }
+    SwitchCard("Speaker for outgoing calls", speakerOut) {
+        CarCalls.setSpeakerOutgoing(ctx, it); speakerOut = it
+    }
+    Body("While linked to the car, calls you make from this phone go to the speaker.")
 
     if (!phoneOk) {
         Button(

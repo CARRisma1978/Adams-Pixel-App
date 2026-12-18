@@ -59,6 +59,15 @@ object CarCalls {
     var service: CarCallService? = null
     var call: Call? = null
     private var acceptedByUs = false
+    private var outgoing = false
+
+    /** Outgoing calls go to the speaker while linked to the car (switch on the CarPi calls page). */
+    fun speakerOutgoing(ctx: Context) = Prefs.get(ctx).getBoolean(Prefs.CARPI_SPEAKER_OUT, true)
+    fun setSpeakerOutgoing(ctx: Context, on: Boolean) = Prefs.get(ctx).edit().putBoolean(Prefs.CARPI_SPEAKER_OUT, on).apply()
+
+    /** Speaker for this call: answered from CarPi, or an outgoing call while the car is linked. */
+    private fun wantSpeaker(ctx: Context) =
+        acceptedByUs || (outgoing && CarLinkService.connected && speakerOutgoing(ctx))
 
     // What CarPi was last told, so it can be told again after reconnecting.
     private var state = "ENDED"          // RINGING, DIALING, ACTIVE, ENDED
@@ -141,7 +150,7 @@ object CarCalls {
             val ctx = service ?: return
             when (s) {
                 Call.STATE_ACTIVE -> {
-                    if (acceptedByUs) service?.setAudioRoute(CallAudioState.ROUTE_SPEAKER)
+                    if (wantSpeaker(ctx)) service?.setAudioRoute(CallAudioState.ROUTE_SPEAKER)
                     report(ctx, "ACTIVE")
                 }
                 Call.STATE_DISCONNECTED -> report(ctx, "ENDED")
@@ -153,7 +162,12 @@ object CarCalls {
         val num = c.details.handle?.schemeSpecificPart
         call = c
         acceptedByUs = false
+        outgoing = c.state in setOf(Call.STATE_DIALING, Call.STATE_CONNECTING, Call.STATE_NEW, Call.STATE_SELECT_PHONE_ACCOUNT)
         c.registerCallback(callback)
+        if (wantSpeaker(ctx)) {
+            service?.setAudioRoute(CallAudioState.ROUTE_SPEAKER)
+            log("Outgoing call: speaker on")
+        }
         when (c.state) {
             Call.STATE_RINGING -> report(ctx, "RINGING", num)
             Call.STATE_ACTIVE -> report(ctx, "ACTIVE", num)
